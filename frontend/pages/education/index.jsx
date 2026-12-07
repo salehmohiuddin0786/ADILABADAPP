@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { GraduationCap, MapPin, Phone, Mail, Award, BookOpen, Search, ArrowRight } from 'lucide-react';
 import PublicLayout from '../../src/panels/public-website/PublicLayout';
 import { apiFetch } from '../../src/utils/api';
+import { handleImageError, getCategoryFallbackImage } from '../../src/utils/imageFallback';
 
 export default function EducationDirectoryPage() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -99,7 +100,12 @@ export default function EducationDirectoryPage() {
               className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col hover:shadow-md transition"
             >
               <div className="h-48 bg-slate-100 relative">
-                <img src={inst.image_url || inst.image || 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800'} alt={inst.name} className="w-full h-full object-cover" />
+                <img
+                  src={inst.image_url || inst.image || getCategoryFallbackImage('education', inst.name)}
+                  alt={inst.name}
+                  onError={(e) => handleImageError(e, 'education', inst.name)}
+                  className="w-full h-full object-cover"
+                />
                 <span className="absolute top-3 left-3 bg-slate-900/80 backdrop-blur-md text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">
                   {inst.category || inst.type || 'Educational Institute'}
                 </span>

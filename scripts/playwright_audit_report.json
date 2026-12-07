@@ -1,0 +1,18 @@
+[
+  {
+    "route": "/admin/login",
+    "pageErrors": [],
+    "consoleErrors": [
+      "Error: Abort fetching component for route: \"/admin\"\n    at handleCancelled (webpack-internal:///./node_modules/next/dist/shared/lib/router/router.js:387:27)\n    at Router.fetchComponent (webpack-internal:///./node_modules/next/dist/shared/lib/router/router.js:1365:13)\n    at async Router.getRouteInfo (webpack-internal:///./node_modules/next/dist/shared/lib/router/router.js:1090:50)\n    at async Router.change (webpack-internal:///./node_modules/next/dist/shared/lib/router/router.js:695:29)"
+    ],
+    "failedRequests": []
+  },
+  {
+    "route": "/login",
+    "pageErrors": [],
+    "consoleErrors": [
+      "Error: Abort fetching component for route: \"/\"\n    at handleCancelled (webpack-internal:///./node_modules/next/dist/shared/lib/router/router.js:387:27)\n    at Router.fetchComponent (webpack-internal:///./node_modules/next/dist/shared/lib/router/router.js:1365:13)\n    at async Router.getRouteInfo (webpack-internal:///./node_modules/next/dist/shared/lib/router/router.js:1090:50)\n    at async Router.change (webpack-internal:///./node_modules/next/dist/shared/lib/router/router.js:695:29)"
+    ],
+    "failedRequests": []
+  }
+]
