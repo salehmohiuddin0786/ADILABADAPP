@@ -12,8 +12,8 @@ export default function AdminLoginPage() {
   const { login, user, isAdmin, isLoggedIn } = useAuth();
   const { addToast } = useToast();
 
-  const [email, setEmail] = useState('admin@adilabadapp.com');
-  const [password, setPassword] = useState('Admin@123456');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
@@ -82,7 +82,7 @@ export default function AdminLoginPage() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@adilabadapp.com"
+                  placeholder="Enter administrator email"
                   className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-brand-500"
                 />
               </div>
@@ -103,12 +103,6 @@ export default function AdminLoginPage() {
                   className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-brand-500"
                 />
               </div>
-            </div>
-
-            <div className="p-3 rounded-xl bg-brand-500/10 border border-brand-500/20 text-[11px] text-brand-300">
-              Default Seed Credentials: <br />
-              <strong>Email:</strong> admin@adilabadapp.com <br />
-              <strong>Password:</strong> Admin@123456
             </div>
 
             <button

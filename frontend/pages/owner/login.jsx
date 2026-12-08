@@ -28,8 +28,8 @@ export default function OwnerLoginPage() {
   const [tab, setTab] = useState(router.query.tab === 'register' ? 'register' : 'login');
 
   // Sign In state
-  const [email, setEmail] = useState('owner@adilabadapp.com');
-  const [password, setPassword] = useState('Owner@123456');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
 
   // Registration state
   const [regName, setRegName] = useState('');
@@ -153,27 +153,6 @@ export default function OwnerLoginPage() {
             </div>
           )}
 
-          {/* Quick Demo Pill */}
-          <div className="mb-6 p-3.5 rounded-2xl bg-amber-950/40 border border-amber-500/30 flex items-center justify-between text-xs">
-            <div className="space-y-0.5">
-              <span className="font-bold text-amber-300 flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5 text-amber-400" /> Demo Merchant Credentials
-              </span>
-              <p className="text-slate-400 font-mono text-[11px]">owner@adilabadapp.com / Owner@123456</p>
-            </div>
-            <button
-              type="button"
-              onClick={() => {
-                setEmail('owner@adilabadapp.com');
-                setPassword('Owner@123456');
-                setTab('login');
-              }}
-              className="px-2.5 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-bold text-xs hover:bg-amber-400 transition"
-            >
-              Fill Demo
-            </button>
-          </div>
-
           {/* Tab Selector */}
           <div className="flex rounded-xl bg-slate-950/60 p-1 mb-6 border border-slate-800">
             <button
@@ -214,7 +193,7 @@ export default function OwnerLoginPage() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="owner@adilabadapp.com"
+                    placeholder="Enter store email"
                     className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-amber-500"
                   />
                 </div>
