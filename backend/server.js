@@ -4,6 +4,7 @@ const helmet = require('helmet');
 const morgan = require('morgan');
 const path = require('path');
 const dotenv = require('dotenv');
+const { ensureSchemaMigrations } = require('./config/db');
 
 dotenv.config();
 
@@ -120,7 +121,8 @@ app.use((err, req, res, next) => {
   });
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, async () => {
+  await ensureSchemaMigrations();
   console.log(`🚀 Adilabad App REST API server running on http://localhost:${PORT}`);
   console.log(`📡 Ready for web and future mobile app clients`);
 });
